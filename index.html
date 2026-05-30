@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- ── Title & description ───────────────────────────────── -->
+    <!-- TODO: Cseréld le a valódi szállodanévre, amint az megerősítést nyert -->
+    <title>Boutique Szálloda</title>
+    <meta name="description" content="Csendes tartózkodás a kényelem, a hangulat és a gondtalan vendéglátás jegyében. Klasszikus szobák, udvari szobák és signature lakosztályok." />
+
+    <!-- ── Favicon ───────────────────────────────────────────── -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- ── Google Fonts (preconnect + stylesheet) ────────────── -->
+    <!-- Loaded here instead of CSS @import for faster render unblocking -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ── Hero poster preload (improves LCP) ────────────────── -->
+    <link rel="preload" as="image" href="/images/hotel-hero-poster.jpg" />
+
+    <!-- ── Open Graph ────────────────────────────────────────── -->
+    <!-- TODO: Replace og:url with absolute production domain -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:title"       content="Boutique Szálloda" />
+    <meta property="og:description" content="Csendes tartózkodás a kényelem, a hangulat és a gondtalan vendéglátás jegyében." />
+    <meta property="og:image"       content="/images/hotel-hero-poster.jpg" />
+
+    <!-- ── Twitter card ──────────────────────────────────────── -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content="Boutique Szálloda" />
+    <meta name="twitter:description" content="Csendes tartózkodás a kényelem, a hangulat és a gondtalan vendéglátás jegyében." />
+    <meta name="twitter:image"       content="/images/hotel-hero-poster.jpg" />
+
+    <!-- ── JSON-LD: LodgingBusiness schema ───────────────────── -->
+    <!-- TODO: Add name, address, telephone, geo, openingHours once confirmed -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      "description": "Egy boutique szállodai élmény, amelyet a kényelem, a hangulat és a gondtalan vendéglátás köré terveztek.",
+      "priceRange": "$$",
+      "amenityFeature": [
+        { "@type": "LocationFeatureSpecification", "name": "Free WiFi",         "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Breakfast included", "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Non-smoking rooms",  "value": true }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

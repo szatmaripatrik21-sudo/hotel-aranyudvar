@@ -1,0 +1,371 @@
+/* ─── Hotel Hero — sticky scroll expansion ────────────────── */
+
+/* ── Outer section: extended height creates natural scroll space ── */
+.hotel-hero-outer {
+  position: relative;
+  height: 210vh;    /* fallback for browsers without dvh support */
+  height: 210dvh;   /* progressive enhancement — preferred */
+}
+
+/* Reduced motion: no scroll travel needed */
+.hotel-hero-outer--reduced {
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ── Sticky inner container ────────────────────────────────── */
+.hotel-hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;    /* fallback */
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: oklch(18% 0.006 240);
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* CSS custom property defaults — updated from JS on scroll */
+  --p:         0;
+  --p-eyebrow: 0;
+  --p-hint:    0;
+  --p-cta:     0;
+}
+
+.hotel-hero-outer--reduced .hotel-hero {
+  position: relative;
+}
+
+/* ── Background video layer ────────────────────────────────── */
+/* Fixed blur — no animated filter. Only opacity is composited. */
+.hotel-hero__bg {
+  position: absolute;
+  inset: -5%;          /* oversized so blur edge stays hidden */
+  z-index: 0;
+  filter: blur(14px);  /* constant — not animated (performance) */
+  opacity: calc(1 - 0.8 * var(--p));
+  will-change: opacity;
+}
+
+.hotel-hero__bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Overlay darkens as card expands — opacity only */
+.hotel-hero__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: oklch(18% 0.006 240);
+  opacity: calc(0.32 + 0.38 * var(--p));
+  will-change: opacity;
+}
+
+/* ── Vignette (static) ─────────────────────────────────────── */
+.hotel-hero__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,   oklch(8% 0.005 240 / 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, oklch(8% 0.005 240 / 0.65) 0%, transparent 70%);
+}
+
+/* ── Eyebrow ───────────────────────────────────────────────── */
+.hotel-hero__eyebrow {
+  position: relative;
+  z-index: 10;
+  font-family: var(--hotel-sans);
+  font-size: clamp(10px, 1.1vw, 13px);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: oklch(82% 0.04 75);
+  margin-bottom: clamp(20px, 3.5vh, 44px);
+  /* Fades out and floats up as p increases */
+  opacity: calc(1 - var(--p-eyebrow));
+  transform: translateY(calc(-16px * var(--p-eyebrow)));
+  will-change: opacity, transform;
+}
+
+/* ── Stage (headline row) ──────────────────────────────────── */
+.hotel-hero__stage {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+}
+
+/* ── Split headline words ──────────────────────────────────── */
+.hotel-hero__word {
+  font-family: var(--hotel-serif);
+  font-size: clamp(44px, 6.5vw, 96px);
+  font-weight: 300;
+  font-style: italic;
+  color: oklch(97% 0.008 70);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 0 clamp(10px, 1.8vw, 28px);
+  text-shadow: 0 2px 32px oklch(8% 0.005 240 / 0.5);
+  will-change: transform;
+}
+
+/* Words start at natural flex position (adjacent to card),
+   then translate outward as the card expands */
+.hotel-hero__word--left {
+  transform: translateX(calc(-42vw * var(--p)));
+}
+
+.hotel-hero__word--right {
+  transform: translateX(calc(42vw * var(--p)));
+}
+
+/* ── Central video card ────────────────────────────────────── */
+.hotel-hero__card {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  /* Smooth expansion driven by --p (no CSS transition — scroll-driven) */
+  width:        calc(22vw + 70vw * var(--p));
+  height:       calc(52vh + 26vh * var(--p));
+  max-width:    min(92vw, 1440px);
+  max-height:   min(78vh, 820px);
+  border-radius: calc(20px - 14px * var(--p));
+
+  box-shadow:
+    0 4px 12px  oklch(8% 0.005 240 / 0.45),
+    0 24px 64px oklch(8% 0.005 240 / 0.55),
+    0 0 0 1px   oklch(100% 0 0 / 0.06);
+}
+
+.hotel-hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hotel-hero__card-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    oklch(8% 0.005 240 / 0.15) 0%,
+    transparent 28%,
+    transparent 62%,
+    oklch(8% 0.005 240 / 0.3) 100%
+  );
+}
+
+/* ── Footer (subtext + CTAs) ───────────────────────────────── */
+.hotel-hero__footer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(16px, 2.5vh, 28px);
+  margin-top: clamp(20px, 3vh, 40px);
+  opacity: var(--p-cta);
+  transform: translateY(calc(16px * (1 - var(--p-cta))));
+  will-change: opacity, transform;
+  /* Allow interaction when visible; invisible but still focusable at p-cta < 0.3 */
+  pointer-events: auto;
+}
+
+.hotel-hero__subtext {
+  font-family: var(--hotel-sans);
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 300;
+  color: oklch(88% 0.01 70 / 0.8);
+  letter-spacing: 0.03em;
+  max-width: 46ch;
+  text-align: center;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.hotel-hero__ctas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Shared button base */
+.hotel-hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hotel-sans);
+  font-size: clamp(10px, 0.9vw, 12px);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  padding: 12px 26px;
+  min-height: 44px;
+  transition:
+    background    0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    color         0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color  0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform     0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hotel-hero__btn:active {
+  transform: scale(0.97);
+}
+
+.hotel-hero__btn:focus-visible {
+  outline: 2px solid oklch(82% 0.04 75);
+  outline-offset: 3px;
+}
+
+.hotel-hero__btn--primary {
+  background: oklch(82% 0.06 76);
+  color: oklch(18% 0.006 240);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hotel-hero__btn--primary:hover {
+    background: oklch(74% 0.09 76);
+    box-shadow: 0 6px 28px oklch(74% 0.09 76 / 0.28);
+  }
+}
+
+.hotel-hero__btn--secondary {
+  background: transparent;
+  color: oklch(88% 0.01 70 / 0.85);
+  border: 1px solid oklch(88% 0.01 70 / 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hotel-hero__btn--secondary:hover {
+    border-color: oklch(88% 0.01 70 / 0.6);
+    background: oklch(100% 0 0 / 0.06);
+  }
+}
+
+/* ── Scroll hint ───────────────────────────────────────────── */
+.hotel-hero__scroll-hint {
+  position: absolute;
+  bottom: clamp(18px, 3vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--hotel-sans);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: oklch(78% 0.01 70 / 0.5);
+  pointer-events: none;
+  opacity: calc(1 - var(--p-hint));
+  will-change: opacity;
+}
+
+.hotel-hero__scroll-line {
+  display: block;
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(to bottom, transparent, oklch(78% 0.01 70 / 0.45));
+  animation: scrollPulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.7) translateY(-4px); }
+  50%       { opacity: 1;   transform: scaleY(1)   translateY(0);    }
+}
+
+/* ── Mobile layout ─────────────────────────────────────────── */
+@media (max-width: 767px) {
+  /* Card starts smaller, expands to near full width */
+  .hotel-hero__card {
+    width:      calc(72vw + 22vw * var(--p));
+    height:     calc(52vh + 12vh * var(--p));
+    max-width:  94vw;
+    max-height: 64vh;
+  }
+
+  /* Stack: left word → card → right word */
+  .hotel-hero__stage {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .hotel-hero__word {
+    padding: 0;
+    font-size: clamp(36px, 11vw, 60px);
+  }
+
+  .hotel-hero__word--left  {
+    order: 1;
+    align-self: flex-start;
+    padding-left: 6vw;
+    /* Mobile: less horizontal travel, fade out instead */
+    transform: translateX(calc(-14vw * var(--p)));
+    opacity: calc(1 - var(--p));
+  }
+
+  .hotel-hero__word--right {
+    order: 3;
+    align-self: flex-end;
+    padding-right: 6vw;
+    transform: translateX(calc(14vw * var(--p)));
+    opacity: calc(1 - var(--p));
+  }
+
+  .hotel-hero__card {
+    order: 2;
+    margin: 12px 0;
+  }
+
+  .hotel-hero__eyebrow {
+    margin-bottom: 12px;
+  }
+
+  .hotel-hero__footer {
+    margin-top: 14px;
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hotel-hero__scroll-line {
+    animation: none;
+    opacity: 0.5;
+  }
+
+  /* All will-change removed; transforms are static */
+  .hotel-hero__bg,
+  .hotel-hero__bg-overlay,
+  .hotel-hero__eyebrow,
+  .hotel-hero__word,
+  .hotel-hero__footer,
+  .hotel-hero__scroll-hint {
+    will-change: auto;
+    transition: none !important;
+  }
+}

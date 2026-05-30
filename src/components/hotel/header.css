@@ -1,0 +1,274 @@
+/* ─── Header ──────────────────────────────────────────────── */
+
+.hotel-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition:
+    background 0.5s var(--ease-out),
+    backdrop-filter 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.hotel-header--scrolled {
+  background: oklch(97% 0.008 70 / 0.88);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 1px 0 oklch(60% 0.015 70 / 0.18);
+}
+
+.hotel-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 clamp(20px, 4vw, 56px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ─── Logo ────────────────────────────────────────────────── */
+.hotel-header__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.hotel-header__logo-mark {
+  display: block;
+  width: 40px;
+  height: 28px;
+  border: 1.5px solid oklch(90% 0.01 70 / 0.6);
+  border-radius: 2px;
+  position: relative;
+  transition: border-color 0.3s var(--ease-out);
+}
+
+.hotel-header--scrolled .hotel-header__logo-mark {
+  border-color: oklch(60% 0.015 70 / 0.5);
+}
+
+.hotel-header__logo-mark::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 1px;
+  background: oklch(82% 0.04 75 / 0.7);
+  transition: background 0.3s var(--ease-out);
+}
+
+.hotel-header--scrolled .hotel-header__logo-mark::before {
+  background: oklch(55% 0.02 60 / 0.7);
+}
+
+/* ─── Nav ─────────────────────────────────────────────────── */
+.hotel-header__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.hotel-header__link {
+  font-family: var(--hotel-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: oklch(88% 0.01 70 / 0.85);
+  transition: color 0.3s var(--ease-out);
+  white-space: nowrap;
+}
+
+.hotel-header--scrolled .hotel-header__link {
+  color: var(--hotel-muted);
+}
+
+.hotel-header__link:hover {
+  color: oklch(97% 0.008 70);
+}
+
+.hotel-header--scrolled .hotel-header__link:hover {
+  color: var(--hotel-ink);
+}
+
+/* ─── Actions ─────────────────────────────────────────────── */
+.hotel-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.hotel-header__book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hotel-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hotel-dark);
+  background: var(--hotel-gold-light);
+  border-radius: 2px;
+  padding: 9px 20px;
+  min-height: 36px;
+  transition:
+    background 0.3s var(--ease-out),
+    transform 0.15s var(--ease-out);
+}
+
+.hotel-header__book:hover {
+  background: var(--hotel-gold);
+}
+
+.hotel-header__book:active {
+  transform: scale(0.97);
+}
+
+/* transparent state: ghost button */
+.hotel-header:not(.hotel-header--scrolled) .hotel-header__book {
+  background: oklch(100% 0 0 / 0.1);
+  color: oklch(97% 0.008 70);
+  border: 1px solid oklch(90% 0.01 70 / 0.3);
+}
+
+.hotel-header:not(.hotel-header--scrolled) .hotel-header__book:hover {
+  background: oklch(100% 0 0 / 0.18);
+}
+
+/* ─── Mobile toggle ───────────────────────────────────────── */
+.hotel-header__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hotel-header__burger {
+  display: block;
+  width: 22px;
+  height: 14px;
+  position: relative;
+}
+
+.hotel-header__burger::before,
+.hotel-header__burger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: oklch(88% 0.01 70 / 0.85);
+  transition:
+    transform 0.35s var(--ease-out),
+    top 0.35s var(--ease-out),
+    opacity 0.35s var(--ease-out);
+}
+
+.hotel-header--scrolled .hotel-header__burger::before,
+.hotel-header--scrolled .hotel-header__burger::after {
+  background: var(--hotel-ink);
+}
+
+.hotel-header__burger::before { top: 0; }
+.hotel-header__burger::after  { top: 12px; }
+
+.hotel-header__burger--open::before {
+  top: 6px;
+  transform: rotate(45deg);
+}
+
+.hotel-header__burger--open::after {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+/* ─── Mobile menu ─────────────────────────────────────────── */
+.hotel-header__mobile-menu {
+  display: flex;
+  flex-direction: column;
+  padding: 20px clamp(20px, 4vw, 40px) 28px;
+  background: oklch(97% 0.008 70 / 0.97);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-top: 1px solid var(--hotel-border);
+  gap: 0;
+}
+
+.hotel-header__mobile-link {
+  font-family: var(--hotel-sans);
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--hotel-ink);
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hotel-border);
+  transition: color 0.3s var(--ease-out);
+}
+
+.hotel-header__mobile-link:last-of-type {
+  border-bottom: none;
+}
+
+.hotel-header__mobile-link:hover {
+  color: var(--hotel-gold-hover);
+}
+
+.hotel-header__mobile-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hotel-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hotel-dark);
+  background: var(--hotel-gold-light);
+  border-radius: 2px;
+  padding: 13px 24px;
+  min-height: 44px;
+  margin-top: 20px;
+  transition: background 0.3s var(--ease-out), transform 0.15s var(--ease-out);
+}
+
+.hotel-header__mobile-book:hover {
+  background: var(--hotel-gold);
+}
+
+.hotel-header__mobile-book:active {
+  transform: scale(0.98);
+}
+
+/* ─── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hotel-header__nav {
+    display: none;
+  }
+
+  .hotel-header__toggle {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .hotel-header__inner {
+    height: 64px;
+  }
+}
