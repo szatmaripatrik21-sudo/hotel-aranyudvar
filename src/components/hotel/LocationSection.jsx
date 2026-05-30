@@ -42,12 +42,19 @@ export default function LocationSection() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          aria-label="Térkép helye"
+          aria-label="Szálloda elhelyezkedése"
         >
-          {/* TODO: Cseréld le valódi térképintegrációra (pl. Mapbox, Google Maps) */}
-          <div className="hotel-location__map-placeholder" aria-hidden="true">
+          <img
+            src="/images/hotel-frame-lobby.jpg"
+            alt="A szálloda belseje"
+            className="hotel-location__map-img"
+            loading="lazy"
+            width={900}
+            height={675}
+          />
+          <div className="hotel-location__map-overlay" aria-hidden="true" />
+          <div className="hotel-location__map-pin-wrap" aria-hidden="true">
             <div className="hotel-location__map-pin" />
-            <span className="hotel-location__map-text">Térkép hamarosan elérhető</span>
           </div>
         </motion.div>
       </div>

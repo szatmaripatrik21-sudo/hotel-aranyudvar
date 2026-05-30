@@ -19,8 +19,14 @@ export default function Header() {
     if (!sentinel) return
 
     const observer = new IntersectionObserver(
-      ([entry]) => setPastHero(entry.isIntersecting),
-      { root: null, threshold: 0, rootMargin: '0px 0px 0px 0px' }
+      ([entry]) => {
+        // isIntersecting is false in TWO cases: element above viewport (scrolled past)
+        // AND element below viewport (not yet reached). We need only the first case.
+        // boundingClientRect.top < 0 means "sentinel has exited the top of viewport"
+        // which correctly means the user has scrolled fully past the hero.
+        setPastHero(entry.boundingClientRect.top < 0)
+      },
+      { root: null, threshold: 0 }
     )
 
     observer.observe(sentinel)

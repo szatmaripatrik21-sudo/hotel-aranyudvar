@@ -33,18 +33,20 @@ export default function DiningSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          {/* TODO: Cseréld le valódi éttermi fényképre */}
           <video
             autoPlay
             muted
             loop
             playsInline
-            preload="none"
+            preload="auto"
             disablePictureInPicture
             aria-hidden="true"
             className="hotel-dining__video"
+            poster="/images/hotel-frame-detail.jpg"
           >
             <source src="/video1.mp4" type="video/mp4" />
+            <source src="/videos/htanim-hero.webm" type="video/webm" />
+            <source src="/videos/htanim.mp4" type="video/mp4" />
           </video>
           <div className="hotel-dining__media-overlay" aria-hidden="true" />
         </motion.div>

@@ -11,8 +11,8 @@
   --hotel-gold-hover:  oklch(68% 0.11 76);
   --hotel-gold-light:  oklch(82% 0.06 76);
   --hotel-ink:         oklch(14% 0.006 50);
-  --hotel-muted:       oklch(52% 0.018 60);
-  --hotel-muted-light: oklch(72% 0.014 65);
+  --hotel-muted:       oklch(44% 0.018 58);
+  --hotel-muted-light: oklch(64% 0.016 63);
   --hotel-border:      oklch(88% 0.012 70);
   --hotel-border-dark: oklch(30% 0.008 50);
   --hotel-serif:       'Cormorant Garamond', 'Playfair Display', Georgia, serif;

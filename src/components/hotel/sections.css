@@ -15,18 +15,45 @@
 /* ─── Booking Bar ─────────────────────────────────────────── */
 #booking.hotel-booking {
   background: var(--hotel-bg);
-  padding: clamp(32px, 5vh, 56px) 0 clamp(48px, 7vh, 80px);
+  padding: clamp(48px, 7vh, 80px) 0 clamp(64px, 10vh, 104px);
+}
+
+.hotel-booking__lead {
+  margin-bottom: clamp(28px, 4vh, 44px);
+}
+
+.hotel-booking__eyebrow {
+  display: block;
+  font-family: var(--hotel-sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hotel-gold);
+  margin-bottom: 12px;
+}
+
+.hotel-booking__heading {
+  font-family: var(--hotel-serif);
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.15;
+  color: var(--hotel-ink);
+  letter-spacing: -0.01em;
 }
 
 .hotel-booking__card {
-  background: var(--hotel-surface);
-  border: 1px solid var(--hotel-border);
+  background: var(--hotel-bg);
+  border: 1.5px solid oklch(74% 0.09 76 / 0.28);
   border-radius: 4px;
   display: flex;
   align-items: stretch;
   gap: 0;
   overflow: hidden;
-  box-shadow: 0 4px 32px oklch(60% 0.015 70 / 0.1);
+  box-shadow:
+    0 2px 12px oklch(60% 0.015 70 / 0.06),
+    0 8px 40px oklch(60% 0.015 70 / 0.1);
 }
 
 .hotel-booking__fields {
@@ -97,25 +124,30 @@
   justify-content: center;
   font-family: var(--hotel-sans);
   font-size: 11px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  background: var(--hotel-ink);
-  color: var(--hotel-bg);
+  background: var(--hotel-gold);
+  color: oklch(14% 0.006 50);
   border: none;
   border-radius: 0;
-  padding: 0 clamp(24px, 3.5vw, 44px);
-  min-width: 160px;
+  padding: 0 clamp(28px, 4vw, 52px);
+  min-width: 180px;
   cursor: pointer;
   transition: background 0.3s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
 .hotel-booking__cta:hover {
-  background: var(--hotel-warm-dark);
+  background: var(--hotel-gold-hover);
 }
 
 .hotel-booking__cta:active {
   transform: scale(0.98);
+}
+
+.hotel-booking__cta:focus-visible {
+  outline: 2px solid var(--hotel-gold);
+  outline-offset: 2px;
 }
 
 @media (max-width: 768px) {
@@ -145,7 +177,7 @@
 /* ─── Intro Section ───────────────────────────────────────── */
 .hotel-intro {
   background: var(--hotel-bg);
-  padding: clamp(80px, 14vh, 140px) 0 clamp(60px, 10vh, 120px);
+  padding: clamp(64px, 10vh, 110px) 0 clamp(56px, 9vh, 100px);
 }
 
 .hotel-intro__inner {
@@ -465,9 +497,9 @@
   font-family: var(--hotel-serif);
   font-size: clamp(42px, 5vw, 72px);
   font-weight: 300;
-  color: var(--hotel-gold-light);
+  color: var(--hotel-gold);
   line-height: 1;
-  opacity: 0.5;
+  opacity: 0.7;
 }
 
 .hotel-exp-card__name {
@@ -798,16 +830,25 @@
   }
 }
 
+.hotel-gallery__item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, oklch(8% 0.005 240 / 0.45) 0%, transparent 40%);
+  pointer-events: none;
+}
+
 .hotel-gallery__label {
   position: absolute;
-  bottom: 12px;
-  left: 14px;
+  bottom: 14px;
+  left: 16px;
+  z-index: 1;
   font-family: var(--hotel-sans);
   font-size: 9px;
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: oklch(88% 0.01 70 / 0.7);
+  color: oklch(92% 0.008 70 / 0.9);
   pointer-events: none;
 }
 
@@ -905,28 +946,50 @@
   border-radius: 3px;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: var(--hotel-surface-2);
+  background: linear-gradient(
+    135deg,
+    oklch(90% 0.016 68) 0%,
+    oklch(87% 0.018 67) 50%,
+    oklch(84% 0.022 66) 100%
+  );
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--hotel-border);
 }
 
-.hotel-location__map-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  color: var(--hotel-muted);
+.hotel-location__map-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hotel-location__map-overlay {
+  position: absolute;
+  inset: 0;
+  background: oklch(8% 0.005 240 / 0.3);
+  pointer-events: none;
+}
+
+.hotel-location__map-pin-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .hotel-location__map-pin {
-  width: 20px;
-  height: 20px;
-  border: 1.5px solid var(--hotel-gold);
+  width: 22px;
+  height: 22px;
+  border: 2px solid oklch(82% 0.06 76);
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   position: relative;
+  box-shadow: 0 0 0 4px oklch(82% 0.06 76 / 0.2);
 }
 
 .hotel-location__map-pin::after {
@@ -935,20 +998,10 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 6px;
-  height: 6px;
-  background: var(--hotel-gold);
+  width: 7px;
+  height: 7px;
+  background: oklch(82% 0.06 76);
   border-radius: 50%;
-}
-
-.hotel-location__map-text {
-  font-family: var(--hotel-sans);
-  font-size: 11px;
-  font-weight: 300;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--hotel-muted-light);
-  transform: rotate(0);
 }
 
 @media (max-width: 768px) {
@@ -1068,8 +1121,8 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--hotel-muted);
-  border-bottom: 1px solid var(--hotel-border);
+  color: var(--hotel-ink);
+  border-bottom: 1px solid oklch(60% 0.015 60 / 0.35);
   padding-bottom: 6px;
   align-self: flex-start;
   transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
@@ -1161,7 +1214,7 @@
   font-family: var(--hotel-serif);
   font-size: clamp(52px, 6vw, 80px);
   font-weight: 300;
-  color: oklch(88% 0.012 70);
+  color: oklch(72% 0.022 68);
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -1214,17 +1267,6 @@
   align-items: center;
   text-align: center;
   gap: clamp(32px, 5vh, 52px);
-}
-
-.hotel-cta__bg-line {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 1px;
-  height: 60%;
-  background: oklch(35% 0.008 50);
-  pointer-events: none;
 }
 
 .hotel-cta__heading {

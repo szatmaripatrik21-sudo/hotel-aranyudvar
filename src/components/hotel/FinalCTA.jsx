@@ -6,7 +6,6 @@ export default function FinalCTA() {
 
   return (
     <section className="hotel-section hotel-cta" aria-label="Szobafoglalás">
-      <div className="hotel-cta__bg-line" aria-hidden="true" />
       <motion.div
         className="hotel-cta__inner"
         initial={prefersReduced ? false : { opacity: 0, y: 32 }}

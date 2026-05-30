@@ -1,14 +1,13 @@
 import { motion } from 'framer-motion'
 import { useReducedMotion } from 'framer-motion'
 
-// TODO: Cseréld le a picsum képeket valódi szállodai fényképekre
 const GALLERY_ITEMS = [
-  { id: 'arrival',   label: 'Érkezés',     img: 'https://picsum.photos/seed/hotel-entrance/800/900',        w: 800, h: 900, feature: true },
-  { id: 'lobby',     label: 'Előcsarnok',  img: 'https://picsum.photos/seed/hotel-lobby-warm/600/400',      w: 600, h: 400 },
-  { id: 'rooms',     label: 'Szobák',      img: 'https://picsum.photos/seed/hotel-bedroom-cozy/600/400',    w: 600, h: 400 },
-  { id: 'details',   label: 'Részletek',   img: 'https://picsum.photos/seed/hotel-interior-detail/600/350', w: 600, h: 350 },
-  { id: 'breakfast', label: 'Reggeli',     img: 'https://picsum.photos/seed/morning-coffee-table/600/350',  w: 600, h: 350 },
-  { id: 'evenings',  label: 'Esték',       img: 'https://picsum.photos/seed/evening-lounge-bar/600/350',    w: 600, h: 350 },
+  { id: 'arrival',   label: 'Érkezés',    img: '/images/hotel-frame-arrival.jpg',   w: 800, h: 900, feature: true },
+  { id: 'lobby',     label: 'Előcsarnok', img: '/images/hotel-frame-lobby.jpg',     w: 600, h: 400 },
+  { id: 'rooms',     label: 'Szobák',     img: '/images/hotel-frame-room.jpg',      w: 600, h: 400 },
+  { id: 'details',   label: 'Részletek',  img: '/images/hotel-frame-detail.jpg',    w: 600, h: 350 },
+  { id: 'bathroom',  label: 'Fürdő',      img: '/images/hotel-frame-bathroom.jpg',  w: 600, h: 350 },
+  { id: 'corridor',  label: 'Folyosó',    img: '/images/hotel-frame-corridor.jpg',  w: 600, h: 350 },
 ]
 
 const itemVariants = {

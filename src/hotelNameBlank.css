@@ -1,26 +1,37 @@
 .hotel-name-blank {
   position: relative;
   width: 100%;
-  min-height: 22vh;
-  background: oklch(97% 0.008 70); /* warm off-white, matches --hh-cream */
+  background: oklch(97% 0.008 70);
   overflow: hidden;
 }
 
-/* soft top gradient that bleeds from the hero's dark edge */
+/* Intentional dark-to-light transition from hero */
 .hotel-name-blank::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
-    oklch(18% 0.006 240 / 0.08) 0%,
-    transparent 40%
+    oklch(18% 0.006 240 / 0.06) 0%,
+    transparent 60%
   );
   pointer-events: none;
 }
 
+/* Faint gold accent line — marks the transition from cinematic to content */
+.hotel-name-blank::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: clamp(20px, 5vw, 72px);
+  right: clamp(20px, 5vw, 72px);
+  height: 1px;
+  background: oklch(74% 0.09 76 / 0.18);
+  pointer-events: none;
+}
+
 .hotel-name-empty-space {
-  height: 22vh;
-  min-height: 160px;
-  max-height: 260px;
+  height: 15vh;
+  min-height: 96px;
+  max-height: 160px;
 }

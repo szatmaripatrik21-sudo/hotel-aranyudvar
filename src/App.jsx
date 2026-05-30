@@ -23,7 +23,8 @@ export default function App() {
         <HotelHero />
         {/* Sentinel: header turns solid only after this element enters the viewport,
             meaning the hero expansion is fully complete and content has begun. */}
-        <div id="after-hero-sentinel" aria-hidden="true" style={{ position: 'relative', height: 0, pointerEvents: 'none' }} />
+        {/* Sentinel: 1px height prevents zero-height IntersectionObserver edge cases */}
+        <div id="after-hero-sentinel" aria-hidden="true" style={{ position: 'relative', height: '1px', pointerEvents: 'none', overflow: 'hidden' }} />
         <HotelNameBlank />
         <BookingBar />
         <IntroSection />

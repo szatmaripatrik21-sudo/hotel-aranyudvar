@@ -1,14 +1,13 @@
 import { motion } from 'framer-motion'
 import { useReducedMotion } from 'framer-motion'
 
-// TODO: Cseréld le a picsum képeket valódi szállodai fényképekre
 const ROOMS = [
   {
     id: 'classic',
     name: 'Klasszikus szoba',
     desc: 'Gondosan megtervezett tér meleg természetes fénnyel, minőségi ágyneművel és mindennel, ami egy kényelmes, letisztult tartózkodáshoz szükséges.',
     specs: ['2 fő részére', 'Queen ágy', '22 m²-től'],
-    img: 'https://picsum.photos/seed/hotel-room-1/900/700',
+    img: '/images/hotel-frame-arrival.jpg',
     featured: true,
   },
   {
@@ -16,14 +15,14 @@ const ROOMS = [
     name: 'Udvari szoba',
     desc: 'A csendes belső udvarra néz, lágyabb fénnyel és nyugodtabb légkörrel.',
     specs: ['2 fő részére', 'King ágy', '26 m²-től'],
-    img: 'https://picsum.photos/seed/hotel-courtyard-2/700/500',
+    img: '/images/hotel-frame-corridor.jpg',
   },
   {
     id: 'suite',
     name: 'Signature Lakosztály',
     desc: 'Nagyobb alapterület különálló ülőrésszel, átgondolt részletekkel és kivételes kényelemmel.',
     specs: ['2 fő részére', 'King ágy', '44 m²-től'],
-    img: 'https://picsum.photos/seed/hotel-suite-luxury/700/500',
+    img: '/images/hotel-frame-room.jpg',
   },
 ]
 

@@ -8,11 +8,21 @@ export default function BookingBar() {
     <section id="booking" className="hotel-section hotel-booking" aria-label="Elérhetőség ellenőrzése">
       <div className="hotel-section__inner">
         <motion.div
+          className="hotel-booking__lead"
+          initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <span className="hotel-booking__eyebrow">Foglalás</span>
+          <h2 className="hotel-booking__heading">Tervezd meg tartózkodásodat.</h2>
+        </motion.div>
+        <motion.div
           className="hotel-booking__card"
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="hotel-booking__fields">
             <div className="hotel-booking__field">
