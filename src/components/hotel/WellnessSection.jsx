@@ -1,11 +1,10 @@
-import { motion } from 'framer-motion'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
 const FEATURES = [
-  'Pihentető szobák',
-  'Nyugodt közös terek',
-  'Átgondolt kényelmi szolgáltatások',
-  'Egyszerű érkezés',
+  { name: 'Finn szauna', detail: 'Privát hangulatú, előre foglalható' },
+  { name: 'Pihenőtér',   detail: 'Csendes relaxációs helyiség' },
+  { name: 'Masszázs',    detail: 'Előzetes bejelentkezéssel' },
+  { name: 'Nyitvatartás', detail: '16:00–21:00' },
 ]
 
 const itemVariants = {
@@ -17,7 +16,7 @@ export default function WellnessSection() {
   const prefersReduced = useReducedMotion()
 
   return (
-    <section id="wellness" className="hotel-section hotel-wellness" aria-label="Wellness és nyugodt tartózkodás">
+    <section id="wellness" className="hotel-section hotel-wellness" aria-label="Wellness">
       <div className="hotel-wellness__inner">
         <div className="hotel-wellness__layout">
           <motion.div
@@ -27,21 +26,13 @@ export default function WellnessSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              disablePictureInPicture
-              aria-hidden="true"
+            <img
+              src="/images/Wellness.jpg"
+              alt="Wellness részleg"
               className="hotel-wellness__video"
-              poster="/images/hotel-frame-bathroom.jpg"
-            >
-              <source src="/video2.mp4" type="video/mp4" />
-              <source src="/videos/htanim-hero.webm" type="video/webm" />
-              <source src="/videos/htanim.mp4" type="video/mp4" />
-            </video>
+              loading="lazy"
+              decoding="async"
+            />
             <div className="hotel-wellness__media-overlay" aria-hidden="true" />
           </motion.div>
 
@@ -52,20 +43,23 @@ export default function WellnessSection() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ staggerChildren: 0.1, delayChildren: 0.1 }}
           >
+            <motion.span className="hotel-wellness__kicker" variants={itemVariants}>
+              Wellness
+            </motion.span>
             <motion.h2 className="hotel-wellness__title" variants={itemVariants}>
               Tér a megújuláshoz.
             </motion.h2>
             <motion.p className="hotel-wellness__body" variants={itemVariants}>
-              Lágy fény, csendes szobák, felfrissítő kényelmi szolgáltatások és lassabb ritmus segít, hogy minden tartózkodás könnyebb legyen az érkezéstől a távozásig.
+              Kis léptékű, privát hangulatú wellness részleg szaunával, pihenőtérrel és előre foglalható masszázzsal. Nem fürdőkomplexum — épp akkora, hogy valóban feltöltődjön.
             </motion.p>
-            <motion.div className="hotel-wellness__features" variants={itemVariants}>
+            <motion.dl className="hotel-wellness__features" variants={itemVariants}>
               {FEATURES.map(f => (
-                <div key={f} className="hotel-wellness__feat">
-                  <span className="hotel-wellness__feat-name">{f}</span>
-                  <span className="hotel-wellness__feat-dot" aria-hidden="true" />
+                <div key={f.name} className="hotel-wellness__feat">
+                  <dt className="hotel-wellness__feat-name">{f.name}</dt>
+                  <dd className="hotel-wellness__feat-detail">{f.detail}</dd>
                 </div>
               ))}
-            </motion.div>
+            </motion.dl>
           </motion.div>
         </div>
       </div>

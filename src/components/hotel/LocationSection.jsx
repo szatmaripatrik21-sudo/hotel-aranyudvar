@@ -44,18 +44,12 @@ export default function LocationSection() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Szálloda elhelyezkedése"
         >
-          <img
-            src="/images/hotel-frame-lobby.jpg"
-            alt="A szálloda belseje"
-            className="hotel-location__map-img"
+          <iframe
+            title="Hotel Aranyudvar térképen — Veres Pálné utca 14, Budapest"
+            className="hotel-location__map-frame"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=19.0538%2C47.4887%2C19.0618%2C47.4937&layer=mapnik&marker=47.4912%2C19.0578"
             loading="lazy"
-            width={900}
-            height={675}
           />
-          <div className="hotel-location__map-overlay" aria-hidden="true" />
-          <div className="hotel-location__map-pin-wrap" aria-hidden="true">
-            <div className="hotel-location__map-pin" />
-          </div>
         </motion.div>
       </div>
     </section>

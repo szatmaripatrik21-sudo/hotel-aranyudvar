@@ -33,8 +33,45 @@
 .hotel-header__logo {
   display: flex;
   align-items: center;
+  gap: 12px;
   text-decoration: none;
   flex-shrink: 0;
+  border-radius: 3px;
+}
+
+.hotel-header__wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.hotel-header__wordmark-name {
+  font-family: var(--hotel-serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: oklch(97% 0.008 70);
+  transition: color 0.3s var(--ease-out);
+}
+
+.hotel-header__wordmark-sub {
+  font-family: var(--hotel-sans);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: oklch(82% 0.04 75 / 0.85);
+  transition: color 0.3s var(--ease-out);
+  margin-top: 2px;
+}
+
+.hotel-header--scrolled .hotel-header__wordmark-name {
+  color: var(--hotel-ink);
+}
+
+.hotel-header--scrolled .hotel-header__wordmark-sub {
+  color: var(--hotel-muted);
 }
 
 .hotel-header__logo-mark {
@@ -90,8 +127,51 @@
   color: var(--hotel-muted);
 }
 
+.hotel-header__link {
+  position: relative;
+  padding-bottom: 3px;
+}
+
+/* Underline-grow micro-interaction */
+.hotel-header__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--hotel-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.hotel-header__link:hover::after,
+.hotel-header__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
 .hotel-header__link:hover {
   color: oklch(97% 0.008 70);
+}
+
+/* ─── Focus-visible states (keyboard) ─────────────────────── */
+.hotel-header__logo:focus-visible,
+.hotel-header__link:focus-visible,
+.hotel-header__book:focus-visible,
+.hotel-header__toggle:focus-visible,
+.hotel-header__mobile-link:focus-visible,
+.hotel-header__mobile-book:focus-visible {
+  outline: 2px solid var(--hotel-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* On the dark transparent header, brighten the focus ring */
+.hotel-header:not(.hotel-header--scrolled) .hotel-header__link:focus-visible,
+.hotel-header:not(.hotel-header--scrolled) .hotel-header__logo:focus-visible,
+.hotel-header:not(.hotel-header--scrolled) .hotel-header__toggle:focus-visible {
+  outline-color: oklch(88% 0.05 76);
 }
 
 .hotel-header--scrolled .hotel-header__link:hover {
@@ -270,5 +350,38 @@
 @media (max-width: 480px) {
   .hotel-header__inner {
     height: 64px;
+  }
+}
+
+/* ── Mobile header: compact, no overflow ───────────────────── */
+@media (max-width: 767px) {
+  .hotel-header__inner {
+    height: 64px;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+
+  /* Hide the inline book button — it lives in the mobile menu */
+  .hotel-header__book {
+    display: none;
+  }
+
+  /* Slim down wordmark so logo fits comfortably next to hamburger */
+  .hotel-header__wordmark-name {
+    font-size: 15px;
+    letter-spacing: 0.05em;
+  }
+
+  .hotel-header__wordmark-sub {
+    display: none;
+  }
+
+  .hotel-header__logo-mark {
+    width: 34px;
+    height: 24px;
+  }
+
+  .hotel-header__logo {
+    gap: 10px;
   }
 }

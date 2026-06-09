@@ -1,10 +1,12 @@
+import { hotel } from '../../data/hotel'
+
 const NAV_LINKS = [
-  { href: '#rooms',    label: 'Szobák'        },
-  { href: '#dining',   label: 'Étterem'       },
-  { href: '#wellness', label: 'Wellness'       },
-  { href: '#location', label: 'Elhelyezkedés' },
-  { href: '#gallery',  label: 'Galéria'       },
-  { href: '#booking',  label: 'Kapcsolat'     },
+  { href: '#rooms',       label: 'Szobák'         },
+  { href: '#experiences', label: 'Élménycsomagok' },
+  { href: '#wellness',    label: 'Wellness'       },
+  { href: '#dining',      label: 'Étterem'        },
+  { href: '#gallery',     label: 'Galéria'        },
+  { href: '#booking',     label: 'Foglalás'       },
 ]
 
 export default function Footer() {
@@ -14,10 +16,24 @@ export default function Footer() {
     <footer id="footer" className="hotel-footer" aria-label="Oldal lábléce">
       <div className="hotel-footer__inner">
         <div className="hotel-footer__top">
-          <div className="hotel-footer__logo-wrap">
-            <a href="#" aria-label="Kezdőlap">
+
+          <div className="hotel-footer__brand">
+            <a href="#" aria-label="Kezdőlap" className="hotel-footer__logo-link">
               <span className="hotel-footer__logo-mark" aria-hidden="true" />
+              <span className="hotel-footer__wordmark">
+                <span className="hotel-footer__wordmark-name">{hotel.name}</span>
+                <span className="hotel-footer__wordmark-sub">{hotel.tagline}</span>
+              </span>
             </a>
+            <address className="hotel-footer__address">
+              <p>{hotel.address}</p>
+              <p>
+                <a href={`tel:${hotel.phoneHref}`} className="hotel-footer__contact-link">{hotel.phone}</a>
+              </p>
+              <p>
+                <a href={`mailto:${hotel.email}`} className="hotel-footer__contact-link">{hotel.email}</a>
+              </p>
+            </address>
           </div>
 
           <nav className="hotel-footer__nav" aria-label="Lábléc navigáció">
@@ -29,7 +45,7 @@ export default function Footer() {
           </nav>
 
           <div className="hotel-footer__newsletter">
-            <span className="hotel-footer__newsletter-label">Maradj naprakész</span>
+            <span className="hotel-footer__newsletter-label">Hírek és ajánlatok</span>
             <div className="hotel-footer__newsletter-row">
               <input
                 type="email"
@@ -47,17 +63,21 @@ export default function Footer() {
                 Feliratkozás
               </button>
             </div>
+            <p className="hotel-footer__newsletter-note">
+              Minden közleménynél leiratkozási lehetőséggel.
+            </p>
           </div>
+
         </div>
 
         <div className="hotel-footer__bottom">
           <span className="hotel-footer__copy">
-            &copy; {year}. Minden jog fenntartva.
+            &copy; {year} Hotel Aranyudvar. Demo weboldal.
           </span>
-          {/* TODO: Cseréld le valódi /adatvedelem és /felhasznalasi-feltetelek oldalakra */}
           <nav className="hotel-footer__legal" aria-label="Jogi információk">
-            <a href="#footer" onClick={e => e.preventDefault()} className="hotel-footer__legal-link">Adatvédelem</a>
-            <a href="#footer" onClick={e => e.preventDefault()} className="hotel-footer__legal-link">Feltételek</a>
+            <a href="#footer" onClick={e => e.preventDefault()} className="hotel-footer__legal-link">Adatkezelés</a>
+            <a href="#footer" onClick={e => e.preventDefault()} className="hotel-footer__legal-link">ÁSZF</a>
+            <a href="#footer" onClick={e => e.preventDefault()} className="hotel-footer__legal-link">Sütibeállítások</a>
           </nav>
         </div>
       </div>

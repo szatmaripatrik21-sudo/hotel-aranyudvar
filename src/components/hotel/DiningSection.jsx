@@ -1,5 +1,11 @@
-import { motion } from 'framer-motion'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import { hotel } from '../../data/hotel'
+
+const DETAILS = [
+  { label: 'Reggeli', value: hotel.breakfast },
+  { label: 'Vacsora', value: '18:00–22:00' },
+  { label: 'Vegetáriánus', value: 'Elérhető' },
+]
 
 export default function DiningSection() {
   const prefersReduced = useReducedMotion()
@@ -14,12 +20,23 @@ export default function DiningSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
+          <span className="hotel-dining__kicker">Étterem</span>
           <h2 className="hotel-dining__title">
-            Reggeli, kávé<br />és csendes esték.
+            Udvarház<br />Bistro.
           </h2>
           <p className="hotel-dining__body">
-            Kezdd a napot bőséges reggelivel, térj vissza kávéra a tervek között, és ereszkedj el az estébe egy nyugodt itallal a meleg, bensőséges környezetben.
+            Reggel frissen sült péksüteményekkel, este szezonális magyar és mediterrán fogásokkal várunk. A hangsúly a nyugodt hangulaton, a jó alapanyagokon és a figyelmes kiszolgáláson van.
           </p>
+
+          <dl className="hotel-dining__details">
+            {DETAILS.map(d => (
+              <div key={d.label} className="hotel-dining__detail">
+                <dt className="hotel-dining__detail-label">{d.label}</dt>
+                <dd className="hotel-dining__detail-value">{d.value}</dd>
+              </div>
+            ))}
+          </dl>
+
           <a href="#booking" className="hotel-dining__cta">
             Étkezési lehetőségek
             <span className="hotel-dining__cta-arrow" aria-hidden="true" />
@@ -33,21 +50,17 @@ export default function DiningSection() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         >
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            disablePictureInPicture
-            aria-hidden="true"
-            className="hotel-dining__video"
-            poster="/images/hotel-frame-detail.jpg"
-          >
-            <source src="/video1.mp4" type="video/mp4" />
-            <source src="/videos/htanim-hero.webm" type="video/webm" />
-            <source src="/videos/htanim.mp4" type="video/mp4" />
-          </video>
+          <picture>
+            <source srcSet="/images/bistro-sm.webp" media="(max-width: 767px)" type="image/webp" />
+            <source srcSet="/images/bistro-lg.webp" type="image/webp" />
+            <img
+              src="/images/bistro-lg.webp"
+              alt="Udvarház Bistro"
+              className="hotel-dining__video"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
           <div className="hotel-dining__media-overlay" aria-hidden="true" />
         </motion.div>
       </div>

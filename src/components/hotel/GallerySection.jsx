@@ -1,13 +1,14 @@
-import { motion } from 'framer-motion'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
+/* Valódi fotók a /public/images mappából (hotel-frame-*.jpg).
+   A sorrend a vizuális ritmust követi: a nagy „feature” az érkezés. */
 const GALLERY_ITEMS = [
-  { id: 'arrival',   label: 'Érkezés',    img: '/images/hotel-frame-arrival.jpg',   w: 800, h: 900, feature: true },
-  { id: 'lobby',     label: 'Előcsarnok', img: '/images/hotel-frame-lobby.jpg',     w: 600, h: 400 },
-  { id: 'rooms',     label: 'Szobák',     img: '/images/hotel-frame-room.jpg',      w: 600, h: 400 },
-  { id: 'details',   label: 'Részletek',  img: '/images/hotel-frame-detail.jpg',    w: 600, h: 350 },
-  { id: 'bathroom',  label: 'Fürdő',      img: '/images/hotel-frame-bathroom.jpg',  w: 600, h: 350 },
-  { id: 'corridor',  label: 'Folyosó',    img: '/images/hotel-frame-corridor.jpg',  w: 600, h: 350 },
+  { id: 'arrival',  label: 'Érkezés',    src: '/images/hotel-frame-arrival.jpg',  alt: 'A szálloda bejárata és fogadótere meleg esti fényben', feature: true },
+  { id: 'lobby',    label: 'Előcsarnok', src: '/images/hotel-frame-lobby.jpg',     alt: 'Nyugodt, fával burkolt előcsarnok puha ülőgarnitúrával' },
+  { id: 'room',     label: 'Szobák',     src: '/images/hotel-frame-room.jpg',      alt: 'Világos boutique szoba minőségi ágyneművel' },
+  { id: 'detail',   label: 'Részletek',  src: '/images/hotel-frame-detail.jpg',    alt: 'Gondosan megválasztott tárgyak és textúrák a szobában' },
+  { id: 'bathroom', label: 'Fürdő',      src: '/images/hotel-frame-bathroom.jpg',  alt: 'Letisztult fürdőszoba prémium burkolattal' },
+  { id: 'corridor', label: 'Folyosó',    src: '/images/hotel-frame-corridor.jpg',  alt: 'Csendes folyosó lágy, irányított világítással' },
 ]
 
 const itemVariants = {
@@ -38,22 +39,21 @@ export default function GallerySection() {
           viewport={{ once: true, amount: 0.1 }}
           transition={{ staggerChildren: 0.08 }}
         >
-          {GALLERY_ITEMS.map(item => (
-            <motion.div
+          {GALLERY_ITEMS.map((item) => (
+            <motion.figure
               key={item.id}
               className={`hotel-gallery__item${item.feature ? ' hotel-gallery__item--feature' : ''}`}
               variants={itemVariants}
             >
               <img
-                src={item.img}
-                alt={item.label}
+                src={item.src}
+                alt={item.alt}
                 className="hotel-gallery__img"
                 loading="lazy"
-                width={item.w}
-                height={item.h}
+                decoding="async"
               />
-              <span className="hotel-gallery__label">{item.label}</span>
-            </motion.div>
+              <figcaption className="hotel-gallery__label">{item.label}</figcaption>
+            </motion.figure>
           ))}
         </motion.div>
       </div>

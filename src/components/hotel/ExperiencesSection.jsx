@@ -1,34 +1,11 @@
-import { motion } from 'framer-motion'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 
-const EXPERIENCES = [
-  {
-    id: 'mornings',
-    num: '01',
-    name: 'Lassú reggelek',
-    desc: 'Bőséges reggeli, sietségmentes kiszolgálás és semmi ok a sietésre. A reggel a tiéd.',
-    wide: true,
-  },
-  {
-    id: 'work',
-    num: '02',
-    name: 'Csendes munkasarkok',
-    desc: 'Gyors internet, nyugodt környezet és az a fajta összpontosítás, amelyet máshol nehéz megtalálni.',
-    tall: true,
-  },
-  {
-    id: 'local',
-    num: '03',
-    name: 'Helyi hangulat',
-    desc: 'A külső város az élmény része. Segítünk, hogy jól eligazodj benne.',
-    wideBottom: true,
-  },
-  {
-    id: 'evening',
-    num: '04',
-    name: 'Esti nyugalom',
-    desc: 'Egy csendes ital, lágy fény, és semmi különösebb ok az indulásra.',
-  },
+const TIMELINE = [
+  { time: '07:30', title: 'Reggeli az udvari kávézóban',     desc: 'Frissen sült péksütemény, kávé, egyszerű és nyugodt start.' },
+  { time: '10:00', title: 'Séta a Duna-parton',              desc: 'Tíz perc gyalog, és már ott vagy. A rakpart reggelente csendes.' },
+  { time: '15:00', title: 'Érkezés és bejelentkezés',        desc: 'A szoba kész vár. Nincs sor, nincs rohanás.' },
+  { time: '18:30', title: 'Vacsora a hotel éttermében',      desc: 'Az Udvarház Bistro este szezonális fogásokkal és nyugodt légkörrel vár.' },
+  { time: '21:00', title: 'Csendes esti pihenés',            desc: 'Egy könyv, egy pohár bor, és semmi különösebb ok az indulásra.' },
 ]
 
 const cardVariants = {
@@ -40,7 +17,7 @@ export default function ExperiencesSection() {
   const prefersReduced = useReducedMotion()
 
   return (
-    <section className="hotel-section hotel-experiences" aria-label="Élménykiemelések">
+    <section id="experiences" className="hotel-section hotel-experiences" aria-label="Egy nap az Aranyudvarban">
       <div className="hotel-experiences__inner">
         <motion.div
           className="hotel-experiences__header"
@@ -49,32 +26,33 @@ export default function ExperiencesSection() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
+          <span className="hotel-experiences__kicker">Élménycsomagok</span>
           <h2 className="hotel-experiences__title">
-            A legfontosabb<br />részletek.
+            Egy nap az<br />Aranyudvarban.
           </h2>
         </motion.div>
 
-        <motion.div
-          className="hotel-experiences__grid"
+        <motion.ol
+          className="hotel-timeline"
           initial={prefersReduced ? false : 'hidden'}
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
           transition={{ staggerChildren: 0.1 }}
         >
-          {EXPERIENCES.map(exp => (
-            <motion.div
-              key={exp.id}
-              className={`hotel-exp-card${exp.wide ? ' hotel-exp-card--wide' : ''}${exp.tall ? ' hotel-exp-card--tall' : ''}${exp.wideBottom ? ' hotel-exp-card--wide-bottom' : ''}`}
-              variants={cardVariants}
-            >
-              <span className="hotel-exp-card__num" aria-hidden="true">{exp.num}</span>
-              <div>
-                <h3 className="hotel-exp-card__name">{exp.name}</h3>
-                <p className="hotel-exp-card__desc">{exp.desc}</p>
+          {TIMELINE.map((item) => (
+            <motion.li key={item.time} className="hotel-timeline__item" variants={cardVariants}>
+              <span className="hotel-timeline__time" aria-label={`${item.time} óra`}>{item.time}</span>
+              <div className="hotel-timeline__connector" aria-hidden="true">
+                <span className="hotel-timeline__dot" />
+                <span className="hotel-timeline__line" />
               </div>
-            </motion.div>
+              <div className="hotel-timeline__body">
+                <h3 className="hotel-timeline__title">{item.title}</h3>
+                <p className="hotel-timeline__desc">{item.desc}</p>
+              </div>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ol>
       </div>
     </section>
   )

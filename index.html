@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- ── Title & description ───────────────────────────────── -->
-    <!-- TODO: Cseréld le a valódi szállodanévre, amint az megerősítést nyert -->
-    <title>Boutique Szálloda</title>
-    <meta name="description" content="Csendes tartózkodás a kényelem, a hangulat és a gondtalan vendéglátás jegyében. Klasszikus szobák, udvari szobák és signature lakosztályok." />
+    <title>Hotel Aranyudvar — Budapest Boutique Hotel a belvárosban</title>
+    <meta name="description" content="A Hotel Aranyudvar csendes boutique hotel Budapest V. kerületében. Klasszikus szobák, udvari szobák és signature lakosztály, reggelivel és 0–24 recepcióval. Foglalj közvetlenül a legjobb árért." />
 
     <!-- ── Favicon ───────────────────────────────────────────── -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -25,30 +24,52 @@
     <link rel="preload" as="image" href="/images/hotel-hero-poster.jpg" />
 
     <!-- ── Open Graph ────────────────────────────────────────── -->
-    <!-- TODO: Replace og:url with absolute production domain -->
     <meta property="og:type"        content="website" />
-    <meta property="og:title"       content="Boutique Szálloda" />
-    <meta property="og:description" content="Csendes tartózkodás a kényelem, a hangulat és a gondtalan vendéglátás jegyében." />
+    <meta property="og:site_name"   content="Hotel Aranyudvar" />
+    <meta property="og:title"       content="Hotel Aranyudvar — Budapest Boutique Hotel" />
+    <meta property="og:description" content="Csendes boutique hotel Budapest belvárosában. Klasszikus szobák, udvari szobák és signature lakosztály — foglalj közvetlenül a legjobb árért." />
     <meta property="og:image"       content="/images/hotel-hero-poster.jpg" />
 
     <!-- ── Twitter card ──────────────────────────────────────── -->
     <meta name="twitter:card"        content="summary_large_image" />
-    <meta name="twitter:title"       content="Boutique Szálloda" />
-    <meta name="twitter:description" content="Csendes tartózkodás a kényelem, a hangulat és a gondtalan vendéglátás jegyében." />
+    <meta name="twitter:title"       content="Hotel Aranyudvar — Budapest Boutique Hotel" />
+    <meta name="twitter:description" content="Csendes boutique hotel Budapest belvárosában. Foglalj közvetlenül a legjobb árért." />
     <meta name="twitter:image"       content="/images/hotel-hero-poster.jpg" />
 
     <!-- ── JSON-LD: LodgingBusiness schema ───────────────────── -->
-    <!-- TODO: Add name, address, telephone, geo, openingHours once confirmed -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LodgingBusiness",
-      "description": "Egy boutique szállodai élmény, amelyet a kényelem, a hangulat és a gondtalan vendéglátás köré terveztek.",
-      "priceRange": "$$",
+      "@type": "Hotel",
+      "name": "Hotel Aranyudvar",
+      "description": "Csendes boutique hotel Budapest V. kerületében, kényelmes szobákkal, reggelivel és 0–24 recepcióval.",
+      "priceRange": "$$$",
+      "currenciesAccepted": "HUF",
+      "telephone": "+36 1 792 4186",
+      "email": "hello@hotelaranyudvar.hu",
+      "image": "/images/hotel-hero-poster.jpg",
+      "checkinTime": "15:00",
+      "checkoutTime": "11:00",
+      "petsAllowed": true,
+      "starRating": { "@type": "Rating", "ratingValue": "4" },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "reviewCount": "124",
+        "bestRating": "5"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Veres Pálné utca 14.",
+        "postalCode": "1053",
+        "addressLocality": "Budapest",
+        "addressCountry": "HU"
+      },
       "amenityFeature": [
-        { "@type": "LocationFeatureSpecification", "name": "Free WiFi",         "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Breakfast included", "value": true },
-        { "@type": "LocationFeatureSpecification", "name": "Non-smoking rooms",  "value": true }
+        { "@type": "LocationFeatureSpecification", "name": "Ingyenes Wi-Fi",   "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Reggeli",          "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "0–24 recepció",    "value": true },
+        { "@type": "LocationFeatureSpecification", "name": "Nemdohányzó szobák", "value": true }
       ]
     }
     </script>
