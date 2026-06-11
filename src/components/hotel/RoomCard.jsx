@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { handleAnchorClick } from '../../lib/scrollToId'
+import { Link } from 'react-router-dom'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -31,7 +31,6 @@ export default function RoomCard({ room, img }) {
       <div className="hotel-room-card__body">
         <div className="hotel-room-card__head">
           <h3 id={`room-${room.id}-name`} className="hotel-room-card__name">{room.name}</h3>
-          {/* Ár placeholder — NE találj ki valódi árat. Üres priceFrom → „—” */}
           <span className="hotel-room-card__price">
             <span className="hotel-room-card__price-label">Ár ettől</span>
             <span className="hotel-room-card__price-value">{room.priceFrom || '—'}</span>
@@ -50,21 +49,12 @@ export default function RoomCard({ room, img }) {
         </dl>
 
         <div className="hotel-room-card__actions">
-          <a
-            href="#booking"
-            className="hotel-room-card__btn hotel-room-card__btn--primary"
-            onClick={(e) => handleAnchorClick(e, 'booking')}
-          >
+          <Link to="/foglalas" className="hotel-room-card__btn hotel-room-card__btn--primary">
             Foglalás
-          </a>
-          {/* TODO: Kösd valódi szoba-aloldalra, ha elkészül. Addig a galériára görget. */}
-          <a
-            href="#gallery"
-            className="hotel-room-card__btn hotel-room-card__btn--secondary"
-            onClick={(e) => handleAnchorClick(e, 'gallery')}
-          >
+          </Link>
+          <Link to="/galeria" className="hotel-room-card__btn hotel-room-card__btn--secondary">
             Szoba megtekintése
-          </a>
+          </Link>
         </div>
       </div>
     </motion.article>

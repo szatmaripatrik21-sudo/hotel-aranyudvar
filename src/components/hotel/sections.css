@@ -392,6 +392,11 @@
 }
 
 .hotel-rooms__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
   margin-bottom: clamp(40px, 6vh, 64px);
 }
 
@@ -1175,7 +1180,7 @@
 .hotel-gallery__grid {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 280px 220px;
+  grid-template-rows: 280px 220px 220px;
   gap: clamp(8px, 1vw, 14px);
 }
 
@@ -1465,6 +1470,11 @@
 }
 
 .hotel-offers__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
   margin-bottom: clamp(40px, 6vh, 60px);
 }
 
@@ -2552,4 +2562,146 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+/* ─── Main wrapper — prevents sticky bar from covering footer ── */
+.hotel-main {
+  min-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .hotel-main {
+    padding-bottom: 80px;
+  }
+}
+
+/* ─── Page Hero — sub-page header ─────────────────────────── */
+.hotel-page-hero {
+  background: var(--hotel-ink);
+  padding: clamp(120px, 16vh, 160px) clamp(20px, 5vw, 72px) clamp(56px, 8vh, 88px);
+}
+
+.hotel-page-hero__inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.hotel-page-hero__eyebrow {
+  font-family: var(--hotel-sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hotel-gold-light);
+  margin: 0 0 14px;
+}
+
+.hotel-page-hero__title {
+  font-family: var(--hotel-serif);
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 300;
+  font-style: italic;
+  color: oklch(97% 0.008 70);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+
+.hotel-page-hero__subtitle {
+  font-family: var(--hotel-sans);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 300;
+  color: oklch(78% 0.01 70 / 0.72);
+  letter-spacing: 0.04em;
+  margin: 0;
+  max-width: 52ch;
+}
+
+/* ─── Rooms section "Minden szoba" link ───────────────────── */
+.hotel-rooms__see-all {
+  font-family: var(--hotel-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hotel-gold-light);
+  white-space: nowrap;
+  transition: color 0.2s;
+  padding-bottom: 2px;
+  border-bottom: 1px solid oklch(74% 0.09 76 / 0.3);
+  flex-shrink: 0;
+}
+
+.hotel-rooms__see-all:hover {
+  color: var(--hotel-gold);
+  border-bottom-color: var(--hotel-gold);
+}
+
+/* ─── Offers section "Minden csomag" link ─────────────────── */
+.hotel-offers__see-all {
+  font-family: var(--hotel-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hotel-gold-light);
+  white-space: nowrap;
+  transition: color 0.2s;
+  padding-bottom: 2px;
+  border-bottom: 1px solid oklch(74% 0.09 76 / 0.3);
+  flex-shrink: 0;
+}
+
+.hotel-offers__see-all:hover {
+  color: var(--hotel-gold);
+  border-bottom-color: var(--hotel-gold);
+}
+
+/* ─── Wellness section CTA link ───────────────────────────── */
+.hotel-wellness__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--hotel-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hotel-gold-light);
+  margin-top: 20px;
+  transition: color 0.2s;
+  border-bottom: 1px solid oklch(74% 0.09 76 / 0.3);
+  padding-bottom: 2px;
+}
+
+.hotel-wellness__cta:hover {
+  color: var(--hotel-gold);
+  border-bottom-color: var(--hotel-gold);
+}
+
+/* ─── Location section CTA / address link ─────────────────── */
+.hotel-location__cta {
+  display: inline-block;
+  font-family: var(--hotel-sans);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--hotel-gold-light);
+  margin-top: 24px;
+  transition: color 0.2s;
+  border-bottom: 1px solid oklch(74% 0.09 76 / 0.3);
+  padding-bottom: 2px;
+}
+
+.hotel-location__cta:hover {
+  color: var(--hotel-gold);
+  border-bottom-color: var(--hotel-gold);
+}
+
+.hotel-location__address {
+  font-style: normal;
 }

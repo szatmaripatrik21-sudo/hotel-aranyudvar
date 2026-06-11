@@ -301,7 +301,7 @@
   transition: color 0.3s var(--ease-out);
 }
 
-.hotel-header__mobile-link:last-of-type {
+.hotel-header__mobile-menu > div:last-of-type .hotel-header__mobile-link {
   border-bottom: none;
 }
 

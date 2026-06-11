@@ -1,13 +1,14 @@
-import { motion } from 'framer-motion'
-import { useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { hotel } from '../../data/hotel'
 
 const BENEFITS = [
-  'Gyalogos távolságon belül minden',
-  'Egyszerű megközelíthetőség',
-  'Helyi ajánlások',
+  'A Nemzeti Park közvetlen közelében',
+  'Könnyű megközelíthetőség a 33-as főútról',
+  'Helyi túra- és programajánlások',
 ]
 
-export default function LocationSection() {
+export default function LocationSection({ teaser = false }) {
   const prefersReduced = useReducedMotion()
 
   return (
@@ -21,7 +22,7 @@ export default function LocationSection() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <h2 className="hotel-location__title">
-            Közel a városhoz,<br />csendes, ha visszatérsz.
+            Közel a pusztához,<br />csendes, ha visszatérsz.
           </h2>
           <p className="hotel-location__body">
             Kényelmes kiindulópont felfedezéshez, találkozásokhoz, étkezéshez és a nap végén a lelassuláshoz.
@@ -34,6 +35,23 @@ export default function LocationSection() {
               </div>
             ))}
           </div>
+          {teaser && (
+            <Link to="/kapcsolat" className="hotel-location__cta">
+              Útvonal és kapcsolat →
+            </Link>
+          )}
+          {!teaser && (
+            <address className="hotel-location__address">
+              <a
+                href={`https://maps.google.com/?q=${encodeURIComponent(hotel.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hotel-location__cta"
+              >
+                {hotel.address} — Útvonaltervezés →
+              </a>
+            </address>
+          )}
         </motion.div>
 
         <motion.div
@@ -45,9 +63,9 @@ export default function LocationSection() {
           aria-label="Szálloda elhelyezkedése"
         >
           <iframe
-            title="Hotel Aranyudvar térképen — Veres Pálné utca 14, Budapest"
+            title="Hotel Aranyudvar térképen — Hortobágy, Magyarország"
             className="hotel-location__map-frame"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=19.0538%2C47.4887%2C19.0618%2C47.4937&layer=mapnik&marker=47.4912%2C19.0578"
+            src="https://www.google.com/maps?q=Pet%C5%91fi%20t%C3%A9r%2C%20Hortob%C3%A1gy%2C%20Magyarorsz%C3%A1g&z=15&output=embed"
             loading="lazy"
           />
         </motion.div>

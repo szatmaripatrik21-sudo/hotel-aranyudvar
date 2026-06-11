@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Link, useLocation } from 'react-router-dom'
 import { rooms } from '../../data/hotel'
 import RoomCard from './RoomCard'
 import klasszikusszoba from '../../assets/klasszikusszoba.png'
@@ -16,6 +17,8 @@ const IMAGES = {
 
 export default function RoomsSection() {
   const prefersReduced = useReducedMotion()
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   return (
     <section id="rooms" className="hotel-section hotel-rooms" aria-label="Szobák és lakosztályok">
@@ -27,8 +30,15 @@ export default function RoomsSection() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          <span className="hotel-rooms__tag">Szobák és Lakosztályok</span>
-          <h2 className="hotel-rooms__title">Szoba, amely az igényeidhez igazodik.</h2>
+          <div>
+            <span className="hotel-rooms__tag">Szobák és Lakosztályok</span>
+            <h2 className="hotel-rooms__title">Szoba, amely az igényeidhez igazodik.</h2>
+          </div>
+          {isHome && (
+            <Link to="/szobak" className="hotel-rooms__see-all">
+              Minden szoba →
+            </Link>
+          )}
         </motion.div>
 
         <motion.div

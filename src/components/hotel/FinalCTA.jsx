@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { hotel } from '../../data/hotel'
-import { handleAnchorClick } from '../../lib/scrollToId'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -23,23 +23,14 @@ export default function FinalCTA() {
           Válassz dátumot, nézd meg a szabad szobákat, és foglalj közvetlenül.
         </p>
         <div className="hotel-cta__btns" role="group" aria-label="Foglalási lehetőségek">
-          <a
-            href="#booking"
-            className="hotel-cta__btn hotel-cta__btn--primary"
-            onClick={(e) => handleAnchorClick(e, 'booking')}
-          >
+          <Link to="/foglalas" className="hotel-cta__btn hotel-cta__btn--primary">
             Szabad szobák keresése
-          </a>
-          <a
-            href="#rooms"
-            className="hotel-cta__btn hotel-cta__btn--secondary"
-            onClick={(e) => handleAnchorClick(e, 'rooms')}
-          >
+          </Link>
+          <Link to="/szobak" className="hotel-cta__btn hotel-cta__btn--secondary">
             Szobák megtekintése
-          </a>
+          </Link>
         </div>
 
-        {/* Kapcsolati fallback — csak ha van valódi adat. TODO: erősítsd meg az adatokat. */}
         {(hotel.phone || hotel.email) && (
           <p className="hotel-cta__contact">
             Inkább személyesen egyeztetnél?{' '}

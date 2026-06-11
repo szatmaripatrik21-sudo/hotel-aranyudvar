@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { hotel, guestProof } from '../../data/hotel'
-import { handleAnchorClick } from '../../lib/scrollToId'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -18,7 +18,6 @@ export default function ClosingSection() {
     <section className="hotel-section hotel-closing" aria-label="Vendégvélemények és foglalás">
       <div className="hotel-closing__inner">
 
-        {/* Left: social proof */}
         <motion.div
           className="hotel-closing__proof"
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
@@ -51,7 +50,6 @@ export default function ClosingSection() {
           </ul>
         </motion.div>
 
-        {/* Right: booking CTA */}
         <motion.div
           className="hotel-closing__cta"
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
@@ -67,20 +65,12 @@ export default function ClosingSection() {
             Válassz dátumot, nézd meg a szabad szobákat, és foglalj közvetlenül — jutalék nélkül.
           </p>
           <div className="hotel-closing__cta-btns" role="group" aria-label="Foglalási lehetőségek">
-            <a
-              href="#booking"
-              className="hotel-closing__btn hotel-closing__btn--primary"
-              onClick={(e) => handleAnchorClick(e, 'booking')}
-            >
+            <Link to="/foglalas" className="hotel-closing__btn hotel-closing__btn--primary">
               Szabad szobák keresése
-            </a>
-            <a
-              href="#rooms"
-              className="hotel-closing__btn hotel-closing__btn--secondary"
-              onClick={(e) => handleAnchorClick(e, 'rooms')}
-            >
+            </Link>
+            <Link to="/szobak" className="hotel-closing__btn hotel-closing__btn--secondary">
               Szobák megtekintése
-            </a>
+            </Link>
           </div>
 
           {(hotel.phone || hotel.email) && (

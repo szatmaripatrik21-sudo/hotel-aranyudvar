@@ -2,8 +2,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { hotel } from '../../data/hotel'
 
 const VALUES = [
-  'Csendes belváros, 5. kerület',
-  'Pár perc a Duna-parttól',
+  'A Hortobágyi Nemzeti Park kapujában',
+  'Pár perc a Kilenclyukú hídtól',
   'Személyes, figyelmes kiszolgálás',
 ]
 
@@ -36,7 +36,7 @@ export default function IntroSection() {
           transition={{ staggerChildren: 0.1, delayChildren: 0.15 }}
         >
           <motion.p className="hotel-intro__body" variants={itemVariants}>
-            A {hotel.name} a budapesti belvárosban, a Veres Pálné utcában vár — egy csendes mellékutcában, ahol a város zajától függetlenül valódi pihenésre van lehetőség. Tágas szobák, bőséges reggeli és egy udvar, ahol jó időt tölteni.
+            A {hotel.name} a hortobágyi pusztán, a Petőfi téren vár — pár lépésre a Kilenclyukú hídtól, ahol a tágas égbolt és a puszta csendje valódi pihenést kínál. Tágas szobák, bőséges reggeli és egy udvar, ahol jó időt tölteni.
           </motion.p>
 
           <motion.div className="hotel-intro__values" variants={itemVariants}>

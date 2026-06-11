@@ -1,31 +1,39 @@
 import { useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { hotel } from '../../data/hotel'
-import { handleAnchorClick } from '../../lib/scrollToId'
 import './header.css'
 
 const NAV_LINKS = [
-  { id: 'rooms',       label: 'Szobák'           },
-  { id: 'experiences', label: 'Élménycsomagok'   },
-  { id: 'wellness',    label: 'Wellness'         },
-  { id: 'dining',      label: 'Étterem'          },
-  { id: 'gallery',     label: 'Galéria'          },
+  { to: '/szobak',          label: 'Szobák'          },
+  { to: '/wellness',        label: 'Wellness'         },
+  { to: '/etterem',         label: 'Étterem'         },
+  { to: '/elmenycsomagok',  label: 'Élménycsomagok'  },
+  { to: '/galeria',         label: 'Galéria'         },
+  { to: '/kapcsolat',       label: 'Kapcsolat'       },
 ]
 
 export default function Header() {
-  const [pastHero, setPastHero] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [heroPassed, setHeroPassed] = useState(false)
+  const [menuOpen, setMenuOpen]     = useState(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
+  // On home: observe sentinel. On other pages: always show scrolled header.
+  // Avoid direct setState in effect body by using a derived value.
+  const pastHero = !isHome || heroPassed
 
   useEffect(() => {
+    if (!isHome) return
     const sentinel = document.querySelector('#after-hero-sentinel')
     if (!sentinel) return
     const observer = new IntersectionObserver(
-      ([entry]) => setPastHero(entry.boundingClientRect.top < 0),
-      { root: null, threshold: 0 }
+      ([entry]) => setHeroPassed(entry.boundingClientRect.top < 0),
+      { root: null, threshold: 0 },
     )
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [])
+  }, [isHome])
 
   useEffect(() => {
     const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false) }
@@ -33,7 +41,6 @@ export default function Header() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  // Close menu on Escape for keyboard users
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e) => { if (e.key === 'Escape') setMenuOpen(false) }
@@ -41,43 +48,36 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
+  function closeMenu() { setMenuOpen(false) }
+
   return (
     <header className={`hotel-header${pastHero ? ' hotel-header--scrolled' : ''}`}>
       <div className="hotel-header__inner">
-        <a
-          href="#"
+        <Link
+          to="/"
           className="hotel-header__logo"
           aria-label={`${hotel.name} — kezdőlap`}
-          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+          onClick={closeMenu}
         >
           <span className="hotel-header__logo-mark" aria-hidden="true" />
           <span className="hotel-header__wordmark">
             <span className="hotel-header__wordmark-name">{hotel.name}</span>
             <span className="hotel-header__wordmark-sub">{hotel.tagline}</span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hotel-header__nav" aria-label="Főnavigáció">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className="hotel-header__link"
-              onClick={(e) => handleAnchorClick(e, link.id)}
-            >
+            <Link key={link.to} to={link.to} className="hotel-header__link">
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="hotel-header__actions">
-          <a
-            href="#booking"
-            className="hotel-header__book"
-            onClick={(e) => handleAnchorClick(e, 'booking')}
-          >
+          <Link to="/foglalas" className="hotel-header__book">
             Foglalás
-          </a>
+          </Link>
           <button
             className="hotel-header__toggle"
             onClick={() => setMenuOpen((o) => !o)}
@@ -101,28 +101,26 @@ export default function Header() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             {NAV_LINKS.map((link, i) => (
-              <motion.a
-                key={link.id}
-                href={`#${link.id}`}
-                className="hotel-header__mobile-link"
-                onClick={(e) => { setMenuOpen(false); handleAnchorClick(e, link.id) }}
+              <motion.div
+                key={link.to}
                 initial={{ opacity: 0, x: -12 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
               >
-                {link.label}
-              </motion.a>
+                <Link to={link.to} className="hotel-header__mobile-link" onClick={closeMenu}>
+                  {link.label}
+                </Link>
+              </motion.div>
             ))}
-            <motion.a
-              href="#booking"
-              className="hotel-header__mobile-book"
-              onClick={(e) => { setMenuOpen(false); handleAnchorClick(e, 'booking') }}
+            <motion.div
               initial={{ opacity: 0, x: -12 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.3, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              Foglalás
-            </motion.a>
+              <Link to="/foglalas" className="hotel-header__mobile-book" onClick={closeMenu}>
+                Foglalás
+              </Link>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

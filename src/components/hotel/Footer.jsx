@@ -1,12 +1,14 @@
+import { Link } from 'react-router-dom'
 import { hotel } from '../../data/hotel'
 
 const NAV_LINKS = [
-  { href: '#rooms',       label: 'Szobák'         },
-  { href: '#experiences', label: 'Élménycsomagok' },
-  { href: '#wellness',    label: 'Wellness'       },
-  { href: '#dining',      label: 'Étterem'        },
-  { href: '#gallery',     label: 'Galéria'        },
-  { href: '#booking',     label: 'Foglalás'       },
+  { to: '/szobak',          label: 'Szobák'          },
+  { to: '/wellness',        label: 'Wellness'         },
+  { to: '/etterem',         label: 'Étterem'         },
+  { to: '/elmenycsomagok',  label: 'Élménycsomagok'  },
+  { to: '/galeria',         label: 'Galéria'         },
+  { to: '/kapcsolat',       label: 'Kapcsolat'       },
+  { to: '/foglalas',        label: 'Foglalás'         },
 ]
 
 export default function Footer() {
@@ -18,13 +20,13 @@ export default function Footer() {
         <div className="hotel-footer__top">
 
           <div className="hotel-footer__brand">
-            <a href="#" aria-label="Kezdőlap" className="hotel-footer__logo-link">
+            <Link to="/" aria-label="Kezdőlap" className="hotel-footer__logo-link">
               <span className="hotel-footer__logo-mark" aria-hidden="true" />
               <span className="hotel-footer__wordmark">
                 <span className="hotel-footer__wordmark-name">{hotel.name}</span>
                 <span className="hotel-footer__wordmark-sub">{hotel.tagline}</span>
               </span>
-            </a>
+            </Link>
             <address className="hotel-footer__address">
               <p>{hotel.address}</p>
               <p>
@@ -38,9 +40,9 @@ export default function Footer() {
 
           <nav className="hotel-footer__nav" aria-label="Lábléc navigáció">
             {NAV_LINKS.map(link => (
-              <a key={link.href} href={link.href} className="hotel-footer__link">
+              <Link key={link.to} to={link.to} className="hotel-footer__link">
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

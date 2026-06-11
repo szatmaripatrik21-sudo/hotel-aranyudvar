@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { hotel } from '../../data/hotel'
 
 const DETAILS = [
@@ -7,7 +8,7 @@ const DETAILS = [
   { label: 'Vegetáriánus', value: 'Elérhető' },
 ]
 
-export default function DiningSection() {
+export default function DiningSection({ teaser = false }) {
   const prefersReduced = useReducedMotion()
 
   return (
@@ -25,22 +26,34 @@ export default function DiningSection() {
             Udvarház<br />Bistro.
           </h2>
           <p className="hotel-dining__body">
-            Reggel frissen sült péksüteményekkel, este szezonális magyar és mediterrán fogásokkal várunk. A hangsúly a nyugodt hangulaton, a jó alapanyagokon és a figyelmes kiszolgáláson van.
+            {teaser
+              ? `Reggeli ${hotel.breakfast} · Vacsora 18:00–22:00. Szezonális magyar és mediterrán fogások, nyugodt légkörben.`
+              : 'Reggel frissen sült péksüteményekkel, este szezonális magyar és mediterrán fogásokkal várunk. A hangsúly a nyugodt hangulaton, a jó alapanyagokon és a figyelmes kiszolgáláson van.'
+            }
           </p>
 
-          <dl className="hotel-dining__details">
-            {DETAILS.map(d => (
-              <div key={d.label} className="hotel-dining__detail">
-                <dt className="hotel-dining__detail-label">{d.label}</dt>
-                <dd className="hotel-dining__detail-value">{d.value}</dd>
-              </div>
-            ))}
-          </dl>
+          {!teaser && (
+            <dl className="hotel-dining__details">
+              {DETAILS.map(d => (
+                <div key={d.label} className="hotel-dining__detail">
+                  <dt className="hotel-dining__detail-label">{d.label}</dt>
+                  <dd className="hotel-dining__detail-value">{d.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
 
-          <a href="#booking" className="hotel-dining__cta">
-            Étkezési lehetőségek
-            <span className="hotel-dining__cta-arrow" aria-hidden="true" />
-          </a>
+          {teaser ? (
+            <Link to="/etterem" className="hotel-dining__cta">
+              Étterem megtekintése
+              <span className="hotel-dining__cta-arrow" aria-hidden="true" />
+            </Link>
+          ) : (
+            <a href="#booking" className="hotel-dining__cta">
+              Étkezési lehetőségek
+              <span className="hotel-dining__cta-arrow" aria-hidden="true" />
+            </a>
+          )}
         </motion.div>
 
         <motion.div

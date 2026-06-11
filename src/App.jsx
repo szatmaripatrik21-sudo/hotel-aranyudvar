@@ -1,50 +1,51 @@
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import './components/hotel/sections.css'
-import Header          from './components/hotel/Header'
-import HotelHero       from './HotelHero'
-import HotelNameBlank  from './HotelNameBlank'
-import BookingBar      from './components/hotel/BookingBar'
-import TrustStrip      from './components/hotel/TrustStrip'
-import IntroSection    from './components/hotel/IntroSection'
-import RoomsSection    from './components/hotel/RoomsSection'
-import ExperiencesSection from './components/hotel/ExperiencesSection'
-import DiningSection   from './components/hotel/DiningSection'
-import WellnessSection from './components/hotel/WellnessSection'
-import GallerySection  from './components/hotel/GallerySection'
-import LocationSection from './components/hotel/LocationSection'
-import OffersSection   from './components/hotel/OffersSection'
-import ClosingSection  from './components/hotel/ClosingSection'
-import Footer          from './components/hotel/Footer'
+import Header                from './components/hotel/Header'
+import Footer                from './components/hotel/Footer'
 import StickyMobileBookingBar from './components/hotel/StickyMobileBookingBar'
+import Home                  from './pages/Home'
+import Szobak                from './pages/Szobak'
+import Foglalas              from './pages/Foglalas'
+import Etterem               from './pages/Etterem'
+import WellnessPage          from './pages/Wellness'
+import Galeria               from './pages/Galeria'
+import Elmenycsomagok        from './pages/Elmenycsomagok'
+import Kapcsolat             from './pages/Kapcsolat'
 
-export default function App() {
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  return null
+}
+
+function Layout({ children }) {
   return (
     <>
       <Header />
-      <main>
-        <HotelHero />
-        {/* Sentinel: header turns solid only after this element enters the viewport,
-            meaning the hero expansion is fully complete and content has begun.
-            1px height prevents zero-height IntersectionObserver edge cases. */}
-        <div id="after-hero-sentinel" aria-hidden="true" style={{ position: 'relative', height: '1px', pointerEvents: 'none', overflow: 'hidden' }} />
-        <HotelNameBlank />
-
-        {/* Konverziós mag: foglalás → direkt előnyök → szobák */}
-        <BookingBar />
-        <TrustStrip />
-        <RoomsSection />
-
-        {/* Hangulati szakaszok */}
-        <IntroSection />
-        <DiningSection />
-        <ExperiencesSection />
-        <WellnessSection />
-        <GallerySection />
-        <LocationSection />
-        <OffersSection />
-        <ClosingSection />
+      <main className="hotel-main">
+        {children}
       </main>
       <Footer />
       <StickyMobileBookingBar />
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/"               element={<Layout><Home /></Layout>} />
+        <Route path="/szobak"         element={<Layout><Szobak /></Layout>} />
+        <Route path="/foglalas"       element={<Layout><Foglalas /></Layout>} />
+        <Route path="/etterem"        element={<Layout><Etterem /></Layout>} />
+        <Route path="/wellness"       element={<Layout><WellnessPage /></Layout>} />
+        <Route path="/galeria"        element={<Layout><Galeria /></Layout>} />
+        <Route path="/elmenycsomagok" element={<Layout><Elmenycsomagok /></Layout>} />
+        <Route path="/kapcsolat"      element={<Layout><Kapcsolat /></Layout>} />
+      </Routes>
+    </BrowserRouter>
   )
 }

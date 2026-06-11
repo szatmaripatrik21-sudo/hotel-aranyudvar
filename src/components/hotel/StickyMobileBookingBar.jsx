@@ -1,23 +1,29 @@
 import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { hotel } from '../../data/hotel'
-import { handleAnchorClick } from '../../lib/scrollToId'
 
 /* Mobil sticky foglalási sáv.
-   - Csak a hero után jelenik meg (hogy ne takarja a hero CTA-kat).
-   - „Foglalás” mindig; „Hívás” csak ha van telefonszám az adatokban. */
+   - Kezdőoldalon: a hero után jelenik meg (sentinel observer).
+   - Minden más oldalon: azonnal látható (derived from isHome). */
 export default function StickyMobileBookingBar() {
-  const [visible, setVisible] = useState(false)
+  const [sentinelPassed, setSentinelPassed] = useState(false)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
+  // Derive visibility: non-home pages are always visible; home waits for hero scroll.
+  const visible = !isHome || sentinelPassed
 
   useEffect(() => {
+    if (!isHome) return
     const sentinel = document.querySelector('#after-hero-sentinel')
     if (!sentinel) return
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.boundingClientRect.top < 0),
-      { root: null, threshold: 0 }
+      ([entry]) => setSentinelPassed(entry.boundingClientRect.top < 0),
+      { root: null, threshold: 0 },
     )
     observer.observe(sentinel)
     return () => observer.disconnect()
-  }, [])
+  }, [isHome])
 
   const hasPhone = Boolean(hotel.phoneHref)
 
@@ -38,13 +44,9 @@ export default function StickyMobileBookingBar() {
           Hívás
         </a>
       )}
-      <a
-        className="hotel-mbar__btn hotel-mbar__btn--book"
-        href="#booking"
-        onClick={(e) => handleAnchorClick(e, 'booking')}
-      >
+      <Link className="hotel-mbar__btn hotel-mbar__btn--book" to="/foglalas">
         Foglalás
-      </a>
+      </Link>
     </div>
   )
 }

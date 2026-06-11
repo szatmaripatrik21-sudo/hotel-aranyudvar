@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1]
@@ -49,6 +50,7 @@ function DateField({ id, label, value, min, onChange, error, describedBy }) {
 
 export default function BookingBar() {
   const prefersReduced = useReducedMotion()
+  const navigate = useNavigate()
   const uid = useId()
   const ids = {
     checkin:  `${uid}-checkin`,
@@ -78,10 +80,8 @@ export default function BookingBar() {
     }
     setError('')
 
-    // Backend nélkül tiszta, megosztható URL-t építünk query paraméterekkel.
-    // TODO: Cseréld le a valódi foglalási rendszer / motor URL-jére.
     const params = new URLSearchParams({ checkin, checkout, guests, rooms: roomCount, ...(promo && { promo }) })
-    window.location.href = `/foglalas?${params.toString()}`
+    navigate(`/foglalas?${params.toString()}`)
   }
 
   return (

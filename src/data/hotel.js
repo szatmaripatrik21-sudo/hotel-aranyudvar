@@ -1,18 +1,18 @@
 export const hotel = {
   name:     'Hotel Aranyudvar',
-  tagline:  'Budapest Boutique Hotel',
-  location: 'Budapest, V. kerület',
+  tagline:  'Hortobágy Boutique Hotel',
+  location: 'Hortobágy, Hajdú-Bihar',
 
-  phone:     '+36 1 792 4186',
-  phoneHref: '+3617924186',
+  phone:     '+36 52 792 186',
+  phoneHref: '+3652792186',
   email:     'hello@hotelaranyudvar.hu',
-  address:   '1053 Budapest, Veres Pálné utca 14.',
+  address:   '4071 Hortobágy, Petőfi tér 14.',
 
   checkin:      '15:00-tól',
   checkout:     '11:00-ig',
   reception:    '0–24',
   breakfast:    '7:00–10:30',
-  parking:      'Közeli mélygarázs, előzetes foglalással',
+  parking:      'Ingyenes parkolás a szálloda előtt',
   pets:         'Kistestű kutyák előzetes egyeztetéssel',
   wifi:         'Ingyenes nagysebességű Wi-Fi',
   cancellation: 'Érkezés előtt 48 óráig díjmentesen módosítható',
@@ -22,7 +22,7 @@ export const heroTrustChips = [
   '4.8 vendégértékelés',
   '0–24 recepció',
   'Reggeli kérhető',
-  'Belvárosi cím',
+  'A Nemzeti Park kapujában',
 ]
 
 export const directBenefits = [
@@ -129,7 +129,7 @@ export const guestProof = {
     },
     {
       id: 'q2',
-      quote: 'A bejelentkezés gyors volt, a szoba pedig meglepően tágas a belvároshoz képest.',
+      quote: 'A bejelentkezés gyors volt, a szoba pedig meglepően tágas és világos, a puszta csendjével az ablak előtt.',
       author: 'Ádám',
       source: 'Pécs',
     },

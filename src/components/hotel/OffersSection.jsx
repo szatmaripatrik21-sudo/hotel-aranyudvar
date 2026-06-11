@@ -1,11 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { offers } from '../../data/hotel'
 import OfferCard from './OfferCard'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-export default function OffersSection() {
+export default function OffersSection({ limit }) {
   const prefersReduced = useReducedMotion()
+  const displayed = limit ? offers.slice(0, limit) : offers
 
   return (
     <section className="hotel-section hotel-offers" aria-label="Ajánlatok és csomagok">
@@ -18,6 +20,11 @@ export default function OffersSection() {
           transition={{ duration: 0.7, ease: EASE }}
         >
           <h2 className="hotel-offers__title">Tartózkodási lehetőségek.</h2>
+          {limit && (
+            <Link to="/elmenycsomagok" className="hotel-offers__see-all">
+              Minden csomag →
+            </Link>
+          )}
         </motion.div>
 
         <motion.div
@@ -27,7 +34,7 @@ export default function OffersSection() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ staggerChildren: 0.12 }}
         >
-          {offers.map((offer) => (
+          {displayed.map((offer) => (
             <OfferCard key={offer.id} offer={offer} />
           ))}
         </motion.div>
