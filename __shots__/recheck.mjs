@@ -1,0 +1,22 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch()
+const d = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 })
+await d.goto('http://localhost:5210/', { waitUntil: 'networkidle' })
+await d.waitForTimeout(900)
+await d.screenshot({ path: '__shots__/col-crop2.png', clip: { x: 60, y: 120, width: 600, height: 700 } })
+const badge = await d.evaluate(() => {
+  const b = document.querySelector('.hotel-hero__badge')
+  return Math.round(b.getBoundingClientRect().height)
+})
+console.log('badge height', badge)
+await d.close()
+const m = await browser.newPage({ viewport: { width: 390, height: 844 } })
+await m.goto('http://localhost:5210/', { waitUntil: 'networkidle' })
+await m.waitForTimeout(900)
+// scroll mobile down so the text panel under the video is visible
+await m.evaluate(() => window.scrollTo(0, 360))
+await m.waitForTimeout(400)
+await m.screenshot({ path: '__shots__/mobile-body.png' })
+await m.close()
+await browser.close()
+console.log('done')

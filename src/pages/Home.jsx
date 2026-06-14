@@ -1,7 +1,7 @@
 import HotelHero       from '../HotelHero'
 import BookingBar      from '../components/hotel/BookingBar'
-import TrustStrip      from '../components/hotel/TrustStrip'
 import RoomsSection    from '../components/hotel/RoomsSection'
+import TrustStrip      from '../components/hotel/TrustStrip'
 import IntroSection    from '../components/hotel/IntroSection'
 import DiningSection   from '../components/hotel/DiningSection'
 import WellnessSection from '../components/hotel/WellnessSection'
@@ -17,12 +17,12 @@ export default function Home() {
       <div id="after-hero-sentinel" aria-hidden="true" style={{ height: '1px', pointerEvents: 'none', overflow: 'hidden' }} />
 
       <BookingBar />
-      <TrustStrip />
       <RoomsSection />
+      <TrustStrip />
       <IntroSection />
       <DiningSection teaser />
       <WellnessSection teaser />
-      <OffersSection limit={2} />
+      <OffersSection limit={3} />
       <LocationSection teaser />
       <ClosingSection />
     </>

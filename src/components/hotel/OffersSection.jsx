@@ -19,10 +19,17 @@ export default function OffersSection({ limit }) {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: EASE }}
         >
-          <h2 className="hotel-offers__title">Tartózkodási lehetőségek.</h2>
+          <div className="hotel-offers__heading-group">
+            <span className="hotel-offers__eyebrow">Csomagajánlatok</span>
+            <h2 className="hotel-offers__title">Válassz pihenést a tartózkodásodhoz.</h2>
+            <p className="hotel-offers__sub">
+              Rövidebb hétvége, wellness kikapcsolódás vagy hosszabb csendes elvonulás —
+              válaszd ki, hogyan érkeznél meg a Hortobágyra.
+            </p>
+          </div>
           {limit && (
             <Link to="/elmenycsomagok" className="hotel-offers__see-all">
-              Minden csomag →
+              Összes ajánlat megtekintése →
             </Link>
           )}
         </motion.div>
@@ -38,6 +45,11 @@ export default function OffersSection({ limit }) {
             <OfferCard key={offer.id} offer={offer} />
           ))}
         </motion.div>
+
+        <p className="hotel-offers__note">
+          Az árak tájékoztató jellegűek, szezon és szabad kapacitás szerint változhatnak.
+          Közvetlen foglalásnál mindig visszaigazoljuk a legjobb elérhető ajánlatot.
+        </p>
       </div>
     </section>
   )

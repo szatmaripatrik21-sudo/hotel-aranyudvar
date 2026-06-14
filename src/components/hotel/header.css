@@ -199,30 +199,36 @@
   color: var(--hotel-dark);
   background: var(--hotel-gold-light);
   border-radius: 2px;
-  padding: 9px 20px;
-  min-height: 36px;
+  padding: 10px 24px;
+  min-height: 40px;
+  font-weight: 500;
+  box-shadow: 0 6px 22px oklch(74% 0.09 76 / 0.22);
   transition:
     background 0.3s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
     transform 0.15s var(--ease-out);
 }
 
 .hotel-header__book:hover {
   background: var(--hotel-gold);
+  box-shadow: 0 8px 28px oklch(74% 0.09 76 / 0.34);
+  transform: translateY(-1px);
 }
 
 .hotel-header__book:active {
   transform: scale(0.97);
 }
 
-/* transparent state: ghost button */
+/* Transparent (hero) state: keep the booking CTA solid gold for prominence,
+   add a soft shadow so it separates from bright spots in the video. */
 .hotel-header:not(.hotel-header--scrolled) .hotel-header__book {
-  background: oklch(100% 0 0 / 0.1);
-  color: oklch(97% 0.008 70);
-  border: 1px solid oklch(90% 0.01 70 / 0.3);
+  background: var(--hotel-gold-light);
+  color: var(--hotel-dark);
+  box-shadow: 0 6px 24px oklch(8% 0.004 240 / 0.4);
 }
 
 .hotel-header:not(.hotel-header--scrolled) .hotel-header__book:hover {
-  background: oklch(100% 0 0 / 0.18);
+  background: var(--hotel-gold);
 }
 
 /* ─── Mobile toggle ───────────────────────────────────────── */

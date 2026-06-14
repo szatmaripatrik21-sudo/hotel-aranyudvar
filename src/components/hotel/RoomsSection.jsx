@@ -2,8 +2,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Link, useLocation } from 'react-router-dom'
 import { rooms } from '../../data/hotel'
 import RoomCard from './RoomCard'
-import klasszikusszoba from '../../assets/klasszikusszoba.png'
-import udvariszoba from '../../assets/udvariszoba.png'
+import klasszikusszoba from '../../assets/klasszikusszoba.webp'
+import udvariszoba from '../../assets/udvariszoba.webp'
 import lakosztaly from '../../assets/lakosztaly.jpg'
 
 const EASE = [0.22, 1, 0.36, 1]

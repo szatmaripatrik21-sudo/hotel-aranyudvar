@@ -31,3 +31,6 @@ public/video5.mp4
 *.njsproj
 *.sln
 *.sw?
+
+# Local Netlify folder
+.netlify

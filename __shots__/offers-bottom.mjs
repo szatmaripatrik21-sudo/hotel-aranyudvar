@@ -1,0 +1,10 @@
+import { chromium } from 'playwright'
+const browser = await chromium.launch()
+const d = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+await d.goto('http://localhost:5210/', { waitUntil: 'networkidle' })
+await d.waitForTimeout(1000)
+await d.evaluate(() => document.querySelector('.hotel-offers__note').scrollIntoView({ block: 'end' }))
+await d.waitForTimeout(1100)
+await d.screenshot({ path: '__shots__/offers-bottom.png' })
+await browser.close()
+console.log('done')

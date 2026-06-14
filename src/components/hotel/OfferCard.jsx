@@ -18,6 +18,15 @@ export default function OfferCard({ offer }) {
       <h3 className="hotel-offer-card__name">{offer.name}</h3>
       <p className="hotel-offer-card__desc">{offer.desc}</p>
 
+      {offer.price && (
+        <p className="hotel-offer-card__price">
+          <span className="hotel-offer-card__price-amount">{offer.price}</span>
+          {offer.priceUnit && (
+            <span className="hotel-offer-card__price-unit">{offer.priceUnit}</span>
+          )}
+        </p>
+      )}
+
       <ul className="hotel-offer-card__bullets">
         {offer.bullets.map((b) => (
           <li key={b} className="hotel-offer-card__bullet">
@@ -32,7 +41,7 @@ export default function OfferCard({ offer }) {
         className="hotel-offer-card__btn"
         onClick={(e) => handleAnchorClick(e, 'booking')}
       >
-        Ajánlat megtekintése
+        {offer.cta || 'Ajánlat megtekintése'}
       </a>
     </motion.article>
   )

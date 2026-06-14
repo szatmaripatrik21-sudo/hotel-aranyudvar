@@ -40,7 +40,9 @@ body {
   background: var(--hotel-bg);
   color: var(--hotel-ink);
   font-family: var(--hotel-sans);
-  overflow-x: hidden;
+  /* clip (not hidden): hidden creates a scroll container on body, which
+     silently breaks position:sticky for all descendants (the hero runway) */
+  overflow-x: clip;
 }
 
 #root {

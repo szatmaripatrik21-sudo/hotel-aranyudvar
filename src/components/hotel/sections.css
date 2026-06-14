@@ -473,12 +473,16 @@
   object-fit: cover;
   object-position: center;
   display: block;
+  /* Subtle placeholder blur — stand-in photos kept softly out of focus.
+     Base scale hides the soft edges the blur would otherwise reveal. */
+  filter: blur(4px);
+  transform: scale(1.05);
   transition: transform 0.8s var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hotel-room-card:hover .hotel-room-card__img {
-    transform: scale(1.05);
+    transform: scale(1.09);
   }
 }
 
@@ -1478,13 +1482,49 @@
   margin-bottom: clamp(40px, 6vh, 60px);
 }
 
+.hotel-offers__heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 620px;
+}
+
+.hotel-offers__eyebrow {
+  font-family: var(--hotel-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--hotel-gold);
+}
+
 .hotel-offers__title {
   font-family: var(--hotel-serif);
-  font-size: clamp(32px, 4.5vw, 60px);
+  font-size: clamp(32px, 4.5vw, 56px);
   font-weight: 300;
   line-height: 1.1;
   color: var(--hotel-ink);
   letter-spacing: -0.01em;
+}
+
+.hotel-offers__sub {
+  font-family: var(--hotel-sans);
+  font-size: clamp(14px, 1.05vw, 16px);
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--hotel-muted);
+  max-width: 54ch;
+  margin: 0;
+}
+
+.hotel-offers__note {
+  font-family: var(--hotel-sans);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--hotel-muted);
+  max-width: 66ch;
+  margin: clamp(28px, 4vh, 40px) 0 0;
 }
 
 .hotel-offers__grid {
@@ -1513,7 +1553,8 @@
 
 .hotel-offer-card--featured {
   background: var(--hotel-ink);
-  border-color: var(--hotel-ink);
+  border-color: oklch(82% 0.05 76 / 0.38);
+  box-shadow: 0 12px 48px oklch(20% 0.02 60 / 0.18);
 }
 
 .hotel-offer-card__kicker {
@@ -1526,8 +1567,18 @@
   margin-bottom: 20px;
 }
 
+/* Featured card: the kicker doubles as the "Legnépszerűbb" badge */
 .hotel-offer-card--featured .hotel-offer-card__kicker {
-  color: var(--hotel-gold-light);
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  background: oklch(82% 0.08 76);
+  color: var(--hotel-ink);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
 .hotel-offer-card__name {
@@ -1554,6 +1605,45 @@
 }
 
 .hotel-offer-card--featured .hotel-offer-card__desc {
+  color: oklch(82% 0.01 70 / 0.7);
+}
+
+/* Price anchor — separated by a hairline so it reads as the value line */
+.hotel-offer-card__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hotel-border);
+}
+
+.hotel-offer-card--featured .hotel-offer-card__price {
+  border-color: oklch(82% 0.05 76 / 0.18);
+}
+
+.hotel-offer-card__price-amount {
+  font-family: var(--hotel-serif);
+  font-size: clamp(23px, 2vw, 28px);
+  font-weight: 400;
+  color: var(--hotel-ink);
+  letter-spacing: -0.01em;
+}
+
+.hotel-offer-card--featured .hotel-offer-card__price-amount {
+  color: var(--hotel-bg);
+}
+
+.hotel-offer-card__price-unit {
+  font-family: var(--hotel-sans);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--hotel-muted);
+  letter-spacing: 0.02em;
+}
+
+.hotel-offer-card--featured .hotel-offer-card__price-unit {
   color: oklch(82% 0.01 70 / 0.7);
 }
 
@@ -1618,17 +1708,19 @@
   outline-offset: 2px;
 }
 
-/* On the dark featured card, use an outline button for contrast */
+/* Featured card: the strongest CTA — solid gold, full width on the dark card */
 .hotel-offer-card--featured .hotel-offer-card__btn {
-  background: transparent;
-  color: var(--hotel-gold-light);
-  border: 1px solid oklch(82% 0.04 75 / 0.4);
+  background: oklch(82% 0.08 76);
+  color: var(--hotel-ink);
+  border: none;
+  align-self: stretch;
+  padding: 15px 24px;
+  min-height: 50px;
 }
 
 .hotel-offer-card--featured .hotel-offer-card__btn:hover {
-  background: oklch(82% 0.06 76);
+  background: oklch(87% 0.09 76);
   color: var(--hotel-ink);
-  border-color: oklch(82% 0.06 76);
 }
 
 @media (max-width: 900px) {
